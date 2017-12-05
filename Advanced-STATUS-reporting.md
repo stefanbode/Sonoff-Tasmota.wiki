@@ -1,0 +1,1 @@
+My version is optimized to work also with TLS MQTT and battery powered and deepsleep. These requirements made it very interesting to know exactly the free heap and the total uptime of the device
