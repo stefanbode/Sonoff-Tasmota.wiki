@@ -3,9 +3,9 @@ CHIRP is an open source project for an I2C based capacitive moisture sensor. You
 ![CHIRP](https://cdn.tindiemedia.com/images/resize/9WzdF_Yvvntas1_d1gF5ih-__PI=/full-fit-in/2400x1600/smart/4974/products/2015-10-26T14%3A22%3A55.624Z-DSC01306.JPG)
 
 The sensor support following values:
-Moisture       : 1..1024 (only relative values without any meaning)
-Light          : 1..65535 (only relative values without any meaning, don't work on my sensor currently.)
-Temperature    : °C
+* Moisture       : 1..1024 (only relative values without any meaning)
+* Light          : 1..65535 (only relative values without any meaning, don't work on my sensor currently.)
+* Temperature    : °C
 
 The values will be reported in MQTT via:
 
