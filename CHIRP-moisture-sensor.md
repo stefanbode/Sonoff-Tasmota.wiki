@@ -1,4 +1,4 @@
-CHIRP is an open source project for an I2C based capacitive moisture sensor. You can buy the circuit board for ~12 USD. There is only ONE CHIRP sensor per I2C bus possible right now.
+CHIRP is an open source project for an I2C based capacitive moisture sensor. You can buy the circuit board for ~12 USD https://www.tindie.com/products/miceuz/i2c-soil-moisture-sensor/ . There is only ONE CHIRP sensor per I2C bus possible right now.
 
 The sensor support following values:
 Moisture       : 1..1024 (only relative values without any meaning)
