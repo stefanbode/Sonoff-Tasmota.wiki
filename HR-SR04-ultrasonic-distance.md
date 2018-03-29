@@ -25,5 +25,4 @@ Typical time measurement
 10:58:19 HS-SR04 In Duration: 3994.00
 10:58:19 HS-SR04: Max Distance: 66.84
 ```
-Therefore there is a hardcoded limit, that defines the maximum difference between two measurements. This can be changed, if required: MAX_DEVIATION_BETWEEN_MEASURES in xsns_xx_HC-SR04.ino.
-(default = + - 0.1mm )
+
