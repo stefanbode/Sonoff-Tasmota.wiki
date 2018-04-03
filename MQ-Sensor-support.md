@@ -9,12 +9,12 @@ for ESP by i.e. voltage converter 3.3 => 5v
 
  http://www.ohmslawcalculator.com/voltage-divider-calculator
  
-For clear ADC input, there is: R1=1mohm R2=250kohm (1% tolerance) divider that gives 1v max output (ESP ADC max value) when the input is 5V
- ESP Wemeos D1 - divider has  max 3.3v input A0,
+For clear ADC input, there is: R1=1mohm R2=250kohm (1% tolerance) divider that gives 1.0V max output (ESP ADC max value) when the input is 5.0V
+ ESP Wemeos D1 - divider has  max 3.3V input A0,
  For a module, without a divider, you have to count new values for adding a divider to ADC
  D1 Wemeos that has 330kohm summarised value of divider - need to be replaced or added an additional resistor for a double divider
  For 5V you have to use only one serial input A0 resistor 165kohm between the output of MQ sensor and input A0
- it gives 3.299 V for A0.
+ it gives 3.299V for A0.
  See https://escapequotes.net/wp-content/uploads/2017/06/esp8266-wemos-d1-mini-pro-schematics.png
  https://electronics.stackexchange.com/questions/197105/multiple-voltage-dividers
 Description:
