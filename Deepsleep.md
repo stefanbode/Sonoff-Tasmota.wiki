@@ -8,4 +8,5 @@ Please be aware that minimum deepsleep time is 15 Seconds and that for a wakeup 
 
 If you want temporary to disable the deepsleep mode you can use any PIN and connect this through a 10k resistor to ground. Also using the GPIO16 like in ESPeasy is valid. You can define the PIN in the configuration window as shown below.
 
+![](https://user-images.githubusercontent.com/16225290/38554951-c2c8689e-3cc4-11e8-970a-421147141bdb.png)
  
