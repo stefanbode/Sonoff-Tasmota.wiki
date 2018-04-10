@@ -5,3 +5,7 @@ The general ESP8266 has a limitation of ~71minutes maximum deepsleep. To overcom
 It also makes it easier to "reset". Just disconnect for a second from power and RTC is wiped on next reboot.
 
 Please be aware that minimum deepsleep time is 15 Seconds and that for a wakeup as always you have to connect the RST pin with the D0/GPIO16 pin because the wake-up signal is sent through D0/GPIO16 to RST
+
+If you want temporary to disable the deepsleep mode you can use any PIN and connect this through a 10k resistor to ground. Also using the GPIO16 like in ESPeasy is valid. You can define the PIN in the configuration window as shown below.
+
+ 
