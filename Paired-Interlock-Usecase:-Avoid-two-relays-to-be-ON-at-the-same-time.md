@@ -9,5 +9,5 @@ All relays can be controlled with PULSETIME on top of it. At the end of PULSETIM
 Please keep in mind:
 * PULSETIME on relay1 = 20 seconds
 * Switch ON relay1
-* During PULSETIME swich ON relay2. This will toggle relay1 to OFF
+* During PULSETIME switch ON relay2. This will toggle relay1 to OFF
 * After PULSETIME there will be sent and OFF signal to relay1. This will cause relay2 to switch OFF, too. This is a side effect.
