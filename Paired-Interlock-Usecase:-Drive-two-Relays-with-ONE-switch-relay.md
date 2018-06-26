@@ -1,7 +1,13 @@
-If working with vales or with a rollershutter the device will work only if connecting to TWO relays. The tricky part is, that these two relays must work always inversed. Depending on the state of Relay 1 relay 2 must do the opposite.
+If working with vales or with a rollershutter the device will work only if connecting to TWO relays. The tricky part is, that these two relays mustn't be ON at the same time but can be OFF at the same time. If switching one relay to ON the corresponding replay must be securely switched OFF before.
 
-TASMOTO already support a Interlock functionality that ensures that only ONE relay is ON and all others are off. But it is also allowed that ALL relays are off. Therfore you cannot move the shutter up and down with ONE switch.
+TASMOTO already support a Interlock functionality that ensures that only ONE relay is ON and all others are off. 
 
 I introduced a new SetOption31 that enhances the SetOption14. Both must be set. In this case all relays get grouped in groups of TWO. Therefore with 8 relays you have 4 groups.
 
-Relay 1,3,5,7 can be controlled normally also with options like pulsetime. Relay 2,4,6,8, in this case, are ALWAYS slaves and cannot be controlled.
+All relays can be controlled with PULSETIME on top of it. At the end of PULSETIME both relays are OFF again. If you manually change the relays during PULSETIME the interlock maintain stable. 
+
+Please keep in mind:
+PULSETIME on relay1 = 20 seconds
+Switch ON relay1
+During PULSETIME swich ON relay2. This will toggle relay1 to OFF
+After PULSETIME there will be sent and OFF signal to relay1. This will cause relay2 to switch OFF, too. This is a side effect.
