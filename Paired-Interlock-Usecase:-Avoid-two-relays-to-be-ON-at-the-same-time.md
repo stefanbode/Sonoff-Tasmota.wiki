@@ -7,7 +7,7 @@ I introduced a new SetOption31 that enhances the SetOption14. Both must be set. 
 All relays can be controlled with PULSETIME on top of it. At the end of PULSETIME both relays are OFF again. If you manually change the relays during PULSETIME the interlock maintain stable. 
 
 Please keep in mind:
-PULSETIME on relay1 = 20 seconds
-Switch ON relay1
-During PULSETIME swich ON relay2. This will toggle relay1 to OFF
-After PULSETIME there will be sent and OFF signal to relay1. This will cause relay2 to switch OFF, too. This is a side effect.
+* PULSETIME on relay1 = 20 seconds
+* Switch ON relay1
+* During PULSETIME swich ON relay2. This will toggle relay1 to OFF
+* After PULSETIME there will be sent and OFF signal to relay1. This will cause relay2 to switch OFF, too. This is a side effect.
