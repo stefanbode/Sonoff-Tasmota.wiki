@@ -6,6 +6,8 @@ I introduced a new **SetOption31** that enhances the **SetOption14**. Both must 
 
 You can exclude and include relays from the INTERLOCK. Default all relays defined will be part of the interlocking game. Anyhow you can set **INTERLOCKMASK = 110011 **to define that relay 1,2 and 5,6 will be effected by the interlock. All other relays work normally. Trailing 0 must be provided, leading 0 can be left away. Maximum 32 relays supported. e.g. 11001111001111001111001111001100. Must ALWAYS group of TWO 11 or 00. 
 
+To disable the mask and set back ALL relays to the "paired interlock" state set INTERLOCKMASK = 0. (default)
+
 All relays can be controlled with PULSETIME on top of it. At the end of PULSETIME both relays are OFF again. If you manually change the relays during PULSETIME the interlock maintain stable. 
 
 Please keep in mind:
