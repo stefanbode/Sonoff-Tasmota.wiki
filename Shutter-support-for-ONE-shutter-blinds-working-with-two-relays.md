@@ -2,9 +2,9 @@ This is the first implementation to support ONE shutter per ESP8266 device. You 
 
 The assumption is that the first Relay OPENS the shutter and the second relay CLOSES the shutter. Anyhow you can define which relay is the first one, as long it is relay 1,3,5,7,... (only odd numbers will work)
 
-To enable the functionality Setoption14 and setoption31 must be set (=on) to enable the INTERLOCK of relays. These prevent a shortcicrcuit.
+To enable the functionality Setoption14 and setoption81 must be set (=on) to enable the INTERLOCK of relays. These prevent a shortcicrcuit.
 
-The functionality itself is enabled with setoption30 = ON. Now you will see a new slider in the WebGUI to control the slider.
+The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the slider.
 
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s): command: shutteropenduration 45 (e.g. for 45 seconds)
