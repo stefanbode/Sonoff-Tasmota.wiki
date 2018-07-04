@@ -2,7 +2,7 @@ If working with vales or with a rollershutter the device will work only if conne
 
 TASMOTA already support a Interlock functionality that ensures that only ONE relay is ON and all others are off. 
 
-I introduced a new **SetOption31** that enhances the **SetOption14**. Both must be set. In this case all relays get grouped in groups of TWO. Therefore with 8 relays you have 4 groups.
+I introduced a new **SetOption81** that enhances the **SetOption14**. Both must be set. In this case all relays get grouped in groups of TWO. Therefore with 8 relays you have 4 groups.
 
 You can exclude and include relays from the INTERLOCK. Default all relays defined will be part of the interlocking game. Anyhow you can set **INTERLOCKMASK = 110011 **to define that relay 1,2 and 5,6 will be effected by the interlock. All other relays work normally. Trailing 0 must be provided, leading 0 can be left away. Maximum 32 relays supported. e.g. 11001111001111001111001111001100. Must ALWAYS group of TWO 11 or 00. 
 
