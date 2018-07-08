@@ -12,6 +12,7 @@ The functionality itself is enabled with setoption80 = ON. Now you will see a ne
 * Define which is the first relay of your setup (default 1): command: shutterrelay 3 (e.g. for working with relay 3 and 4)
 * Ensure switch ON relay 1 will OPEN the blinds
 * Ensure switch ON relay 2 will CLOSE the blinds
+* if your shitter react on pulses instead of duration the relay stay on please define PULSETIME on both relays. The behavior will change to a momentary switch that need pulses to start and stop. Changing the position during the shutter operates may not work completely.
 
 ## Operating:
 Following commands are supported:
