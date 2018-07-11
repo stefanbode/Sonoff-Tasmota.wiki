@@ -27,7 +27,7 @@ There are shutters that have two relays but only need a pulse to start or stop. 
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
 * You can define SWITCH1 and SWITCH2 to manually control the shutter
 
-## Home Assitant support
+## Home Assistant support
 It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration.
 
 
