@@ -12,13 +12,17 @@ The functionality itself is enabled with setoption80 = ON. Now you will see a ne
 * Define which is the first relay of your setup (default 1): command: shutterrelay 3 (e.g. for working with relay 3 and 4)
 * Ensure switch ON relay 1 will OPEN the blinds
 * Ensure switch ON relay 2 will CLOSE the blinds
-* if your shutter react on pulses instead of duration the relay stay ON please define PULSETIME on both relays. The behavior will change to a momentary switch that need pulses to start and stop. Changing the position during the shutter operates may not work completely.
+* if your shutter reacts on pulses instead of duration the relay stay ON please define PULSETIME on both relays. The behavior will change to a momentary switch that needs pulses to start and stop. Changing the position during the shutter operates may not work completely.
 
 ## Operating:
 Following commands are supported:
-shutteropen, shutterclose, shutterposition (0-100)
+shutteropen, shutterclose, ,shutterstop, shutterposition (0-100). 0 = CLOSE, 100 = OPEN
+
+## Support for momentary switch motors:
+There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME=1 definitely does not work and PULSETIME=5 does work reliably. Please find out which value is best for your configuration.
 
 ## Tested stresssituation
-* you can change the shutterposition at any time. The shutter will stop and revert or update to the new position, like you would expect. Also open and close can be send at any time
-* actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will loose the current position
-* switching off the relay directly works, but position will not reflected in slider or anywhere else. The system is then you of sync.
+* you can change the shutterposition at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
+* actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will lose the current position
+* switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
+* You can define SWITCH1 and SWITCH2 to manually control the shutter
