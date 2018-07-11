@@ -30,26 +30,9 @@ There are shutters that have two relays but only need a pulse to start or stop. 
 ## Home Assitant support
 It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration.
 
-`cover:`
- `- platform: template`
-   `covers:`
-     `tapparella_studio:`
-       `friendly_name: "Tapparella Studio"`
-       `position_template: "{{ states.sensor.posizione_tapparella_studio.state | int }}"`
-       `open_cover:`
-         `service: mqtt.publish`
-         `data:`
-           `topic: 'cmnd/tapparellaStudio/shutteropen'`
-       `close_cover:`
-         `service: mqtt.publish`
-         `data:`
-           `topic: 'cmnd/tapparellaStudio/shutterclose'`
-       `stop_cover:`
-         `service: mqtt.publish`
-         `data:`
-           `topic: 'cmnd/tapparellaStudio/shutterstop'`
-       `set_cover_position:`
-         `service: mqtt.publish`
-         `data_template::`
-           `topic: 'cmnd/tapparellaStudio/shutterposition'`
-           `payload: '{{position}}'`
+
+```
+test
+test33
+  343uiu
+```
