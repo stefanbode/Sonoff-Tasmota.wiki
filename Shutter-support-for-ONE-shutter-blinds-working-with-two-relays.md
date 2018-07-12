@@ -24,12 +24,19 @@ There are shutters that have two relays but only need a pulse to start or stop. 
 
 ## Support non-linear movements:
 Some shutters need some time from totally closed until they begin in moving with the bottom-most part and opening the window. This often results that 50% open is only 30% or less. You can correct this by the calibration command shutter50percent to the value of 50% real opening. e.g. 63. setting the value to 0 or 50 resets the calibration. From 5% opening to 100% opening now the value should correlate to the physical opening. shutterosition 1-5 is doing the "rest".
+Process:
+* SHUTTERCLOSE (check, if completely closed)
+* SHUTTER50PERCENT 50 (reset to default)
+* move automatic or manually to real 50% opening. SHUTTERPOSITION and write down actual value e.g. 63
+* SHUTTERCLOSE
+* SHUTTER50PERCENT 63
+* RESTART 1
 
 ## Tested stress situation
 * you can change the shutterposition at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
 * actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will lose the current position
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
-* You can define SWITCH1 and SWITCH2 to manually control the shutter
+* You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1=4 and SWITCHMODE2=4 (inverse follow) to get a proper behavior.
 
 ## Home Assistant support
 It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration.
