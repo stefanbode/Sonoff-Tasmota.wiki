@@ -7,23 +7,26 @@ To enable the functionality Setoption14 and setoption81 must be set (=on) to ena
 The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the slider.
 
 ## Preparation:
-* Measure the time to fully open your blinds (default 10s): command: shutteropenduration 45 (e.g. for 45 seconds)
-* Measure the time to fully close the blinds (default 10s): command: shuttercloseduration 30 (e.g. for 30 seconds)
-* Define which is the first relay of your setup (default 1): command: shutterrelay 3 (e.g. for working with relay 3 and 4)
+* Measure the time to fully open your blinds (default 10s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
+* Measure the time to fully close the blinds (default 10s): command: SHUTTERCLOSEDURATION 30 (e.g. for 30 seconds)
+* Define which is the first relay of your setup (default 1): command: SHUTTERRELAY 3 (e.g. for working with relay 3 and 4)
 * Ensure switch ON relay 1 will OPEN the blinds
 * Ensure switch ON relay 2 will CLOSE the blinds
 * if your shutter reacts on pulses instead of duration the relay stay ON please define PULSETIME on both relays. The behavior will change to a momentary switch that needs pulses to start and stop. 
-* if your 50% opening does not correlate with the real physical opening you can adjust this. Move manually to physical 50% and write down the result from shutterposition (e.g. 63). CLOSE completely and use command set50percent=63. Restart.
+* if your 50% opening does not correlate with the real physical opening you can adjust this. Move manually to physical 50% and write down the result from SHUTTERPOSITION(e.g. 63). CLOSE completely and use command set50percent=63. Restart.
 
 ## Operating:
 Following commands are supported:
-shutteropen, shutterclose, ,shutterstop, shutterposition (0-100). 0 = CLOSE, 100 = OPEN
+SHUTTEROPEN, SHUTTERCLOSE, SHUTTERSTOP, SHUTTERPOSITION(0-100). 0 = CLOSE, 100 = OPEN
+
+## Calibrating
+SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT
 
 ## Support for momentary switch motors:
 There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME=1 definitely does not work and PULSETIME=5 does work reliably. Please find out which value is best for your configuration.
 
 ## Support non-linear movements:
-Some shutters need some time from totally closed until they begin in moving with the bottom-most part and opening the window. This often results that 50% open is only 30% or less. You can correct this by the calibration command shutter50percent to the value of 50% real opening. e.g. 63. setting the value to 0 or 50 resets the calibration. From 5% opening to 100% opening now the value should correlate to the physical opening. shutterosition 1-5 is doing the "rest".
+Some shutters need some time from totally closed until they begin in moving with the bottom-most part and opening the window. This often results that 50% open is only 30% or less. You can correct this by the calibration command shutter50percent to the value of 50% real opening. e.g. 63. setting the value to 0 or 50 resets the calibration. From 5% opening to 100% opening now the value should correlate to the physical opening. SHUTTERPOSITION 1-5 is doing the "rest".
 Process:
 * SHUTTERCLOSE (check, if completely closed)
 * SHUTTER50PERCENT 50 (reset to default)
@@ -33,7 +36,7 @@ Process:
 * RESTART 1
 
 ## Tested stress situation
-* you can change the shutterposition at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
+* you can change the SHUTTERPOSITION at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
 * actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will lose the current position
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
 * You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1=4 and SWITCHMODE2=4 (inverse follow) to get a proper behavior.
