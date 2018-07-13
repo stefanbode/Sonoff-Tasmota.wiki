@@ -20,7 +20,9 @@ Following commands are supported:
 SHUTTEROPEN, SHUTTERCLOSE, SHUTTERSTOP, SHUTTERPOSITION(0-100). 0 = CLOSE, 100 = OPEN
 
 ## Calibrating
-SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT
+SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTTERSETCLOSE
+
+If your shutter does not close completely or run to long on close you can define the CALIBRATION point of a closed shutter with: SHUTTERSETCLOSE.
 
 ## Support for momentary switch motors:
 There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME=1 definitely does not work and PULSETIME=5 does work reliably. Please find out which value is best for your configuration.
