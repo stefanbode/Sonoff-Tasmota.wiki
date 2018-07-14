@@ -4,7 +4,7 @@ The assumption is that the first Relay OPENS the shutter and the second relay CL
 
 To enable the functionality Setoption14 and setoption81 must be set (=on) to enable the INTERLOCK of relays. These prevent a shortcicrcuit.
 
-The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the slider.
+The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the shutter.
 
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
