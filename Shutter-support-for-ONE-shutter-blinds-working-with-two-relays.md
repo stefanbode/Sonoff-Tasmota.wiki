@@ -1,4 +1,4 @@
-This is the first implementation to support ONE shutter per ESP8266 device. You cannot control more than ONE shutter.
+This driver supports one shutter on the ESP8266 with and without input switches (e.g. wall switches to manually override) and also with normal power ON/OFF motors and with momentary pulse motors.
 
 The assumption is that the first Relay OPENS the shutter and the second relay CLOSES the shutter. Anyhow you can define which relay is the first one, as long it is relay 1,3,5,7,... (only odd numbers will work)
 
