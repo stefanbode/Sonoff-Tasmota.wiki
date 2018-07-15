@@ -43,6 +43,15 @@ Process:
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
 * You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1=4 and SWITCHMODE2=4 (inverse follow) to get a proper behavior.
 
+## Special configuration for SONOFF DUAL required
+In sonoff_template.h, in section Sonoff Dual R2, replace the line
+
+`GPIO_KEY1, // GPIO10 Button on casing with `
+
+`0, // GPIO10 Button on the casing`
+
+then in configure module section you're able to select button 1 for GPIO0 (before was not available), and button 2 for GPIO9.
+
 ## Home Assistant support
 It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration.
 
