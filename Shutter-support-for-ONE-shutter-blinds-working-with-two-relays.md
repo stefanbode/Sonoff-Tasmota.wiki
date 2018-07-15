@@ -7,8 +7,8 @@ To enable the functionality Setoption14 and setoption81 must be set (=on) to ena
 The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the shutter.
 
 ## Preparation:
-* Measure the time to fully open your blinds (default 10s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
-* Measure the time to fully close the blinds (default 10s): command: SHUTTERCLOSEDURATION 30 (e.g. for 30 seconds)
+* Measure the time to fully open your blinds (default 10s, max 255s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
+* Measure the time to fully close the blinds (default 10s, max 255s): command: SHUTTERCLOSEDURATION 30 (e.g. for 30 seconds)
 * Define which is the first relay of your setup (default 1): command: SHUTTERRELAY 3 (e.g. for working with relay 3 and 4)
 * Ensure switch ON relay 1 will OPEN the blinds
 * Ensure switch ON relay 2 will CLOSE the blinds
