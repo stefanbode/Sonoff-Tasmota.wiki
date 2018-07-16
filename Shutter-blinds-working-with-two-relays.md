@@ -6,7 +6,7 @@ To enable the functionality Setoption14 and setoption81 must be set (=on) to ena
 
 The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the first shutter.
 
-![ShutterWeb](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_2.png)
+![ShutterWeb1](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_1.png)
 
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s, max 255s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
@@ -86,3 +86,5 @@ cover:
 
 ## Adding more than ONE shutter
 All commands support an INDEX after the command like SHUTTERPOSITION3 = 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 = 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2=0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
+
+![ShutterWeb4](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_4.png)
