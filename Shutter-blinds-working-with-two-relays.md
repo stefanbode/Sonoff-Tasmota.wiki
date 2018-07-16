@@ -6,6 +6,8 @@ To enable the functionality Setoption14 and setoption81 must be set (=on) to ena
 
 The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the first shutter.
 
+![ShutterWeb](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_2.png)
+
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s, max 255s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
 * Measure the time to fully close the blinds (default 10s, max 255s): command: SHUTTERCLOSEDURATION 30 (e.g. for 30 seconds)
