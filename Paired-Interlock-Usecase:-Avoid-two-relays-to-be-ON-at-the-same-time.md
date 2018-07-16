@@ -4,7 +4,9 @@ TASMOTA already support a Interlock functionality that ensures that only ONE rel
 
 I introduced a new **SetOption81** that enhances the **SetOption14**. Both must be set. In this case all relays get grouped in groups of TWO. Therefore with 8 relays you have 4 groups.
 
-You can exclude and include relays from the INTERLOCK. Default all relays defined will be part of the interlocking game. Anyhow you can set **INTERLOCKMASK = 110011 **to define that relay 1,2 and 5,6 will be effected by the interlock. All other relays work normally. Trailing 0 must be provided, leading 0 can be left away. Maximum 32 relays supported. e.g. 11001111001111001111001111001100. Must ALWAYS group of TWO 11 or 00. 
+You can exclude and include relays from the INTERLOCK. Default all relays defined will be part of the interlocking game. Anyhow you can set **INTERLOCKMASK = 110011 **to define that relay 1,2 and 5,6 will be effected by the interlock. All other relays work normally. Trailing 0 must be provided, leading 0 can be left away. Maximum 32 relays supported. e.g. 11001111001111001111001111001100. Must ALWAYS group of TWO 11 or 00.
+
+![Paired Interlock](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/interlock_paired.png) 
 
 To disable the mask and set back ALL relays to the "paired interlock" state set INTERLOCKMASK = 0. (default)
 
