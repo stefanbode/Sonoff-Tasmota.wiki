@@ -1,10 +1,10 @@
-This driver supports one shutter on the ESP8266 with and without input switches (e.g. wall switches to manually override) and also with normal power ON/OFF motors and with momentary pulse motors.
+This driver supports up to 4 shutters on the ESP8266 with and without input switches (e.g. wall switches to manually override) and also with normal power ON/OFF motors and with momentary pulse motors. with 4 shutters you need at least 8 relays. I suggest to use something like the PCF8475 for this purpose to avoid GPIO mess.
 
 The assumption is that the first Relay OPENS the shutter and the second relay CLOSES the shutter. Anyhow you can define which relay is the first one, as long it is relay 1,3,5,7,... (only odd numbers will work)
 
-To enable the functionality Setoption14 and setoption81 must be set (=on) to enable the INTERLOCK of relays. These prevent a shortcicrcuit.
+To enable the functionality Setoption14 and setoption81 must be set (=on) to enable the INTERLOCK of relays. These prevent a shortcicrcuit (both relays are ON at the same time).
 
-The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the shutter.
+The functionality itself is enabled with setoption80 = ON. Now you will see a new slider in the WebGUI to control the first shutter.
 
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s, max 255s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
@@ -22,7 +22,7 @@ SHUTTEROPEN, SHUTTERCLOSE, SHUTTERSTOP, SHUTTERPOSITION(0-100). 0 = CLOSE, 100 =
 ## Calibrating
 SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTTERSETCLOSE
 
-If your shutter does not close completely or run to long on close you can define the CALIBRATION point of a closed shutter with: SHUTTERSETCLOSE.
+If your shutter does not close completely or run too long on close you can define the CALIBRATION point of a closed shutter with SHUTTERSETCLOSE.
 
 ## Support for momentary switch motors:
 There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME=1 definitely does not work and PULSETIME=2 does work reliably. 
@@ -81,3 +81,6 @@ cover:
            topic: 'cmnd/tapparellaStudio/shutterposition'
            payload: '{{position}}'
 ```
+
+## Adding more than ONE shutter
+All commands support an INDEX after the command like SHUTTERPOSITION3 = 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 = 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2=0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
