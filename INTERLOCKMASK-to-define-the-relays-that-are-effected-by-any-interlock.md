@@ -2,3 +2,5 @@ In this Firmware there are two interlock modes possible one allowing only ONE re
 
 The INTERLOCKMASK setting defines with a 1111000111 mask the relays that take part time into the interlock definition. All relays makes with 0 can be switched ON and OFF independently.
 
+![Inteerlockmask](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/interlockmask.png)
+
