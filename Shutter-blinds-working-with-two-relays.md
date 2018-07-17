@@ -7,6 +7,7 @@ Enable shutter support with SETOPTION80=1. There are three different hardware sh
 2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) SETOPTION14=1, SETOPTION81=1, PULSETIME1=2, PULSETIME2=2
 3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
 
+Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
 
 You will see a new slider in the WebGUI to control the first shutter.
 
@@ -92,3 +93,9 @@ cover:
 All commands support an INDEX after the command like SHUTTERPOSITION3 = 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 = 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2=0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
 
 ![ShutterWeb4](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_4.png)
+
+Normal wire configuration with a PCF as digital IO (example):
+![Normal wire](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/Normal%20Wire_Steckplatine.png)
+
+Short Circuit safe wire configuration  with a PCF as digital IO (example):
+![ShortCicuitSafe](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/Short_Cicuit%20Safe_Steckplatine.png)
