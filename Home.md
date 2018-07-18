@@ -14,3 +14,4 @@ This mod includes the following changes:
 * Added support for non-linear opening. This takes care that on shutters, in the beginning, the holes are first opening before the lower part of the shutter begin to move.
 * Added support for up to 4 shutters with 8 relays and switches for ONE ESP8266
 * Added support to wire shutters in a short-circuit save the configuration. If you do not believe the software INTERLOCK functionality. Wall buttons/switches work differently in this configuration. Not straightforward, but great if you just want to controll it with web and/or MQTT commands.
+* Changed the timeduration calculation to real time. This ensure that network or other services do not anymore impact the runtime of the motor. Before the shutter was operating longer than defined depending on several factors. Typically 1-5 seconds.
