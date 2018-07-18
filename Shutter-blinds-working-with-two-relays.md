@@ -20,7 +20,7 @@ You will see a new slider in the WebGUI to control the first shutter.
 * Ensure switch ON relay 1 will OPEN the blinds
 * Ensure switch ON relay 2 will CLOSE the blinds
 * if your shutter reacts on pulses instead of duration the relay stay ON please define PULSETIME=2 on both relays. The behavior will change to a momentary switch that needs pulses to start and stop. 
-* if your 50% opening does not correlate with the real physical opening you can adjust this. Move manually to physical 50% and write down the result from SHUTTERPOSITION(e.g. 63). CLOSE completely and use command set50percent=63. Restart.
+* if your 50% opening does not correlate with the real physical opening you can adjust this. Move manually to physical 50% and write down the result from SHUTTERPOSITION(e.g. 63). CLOSE completely and use command SHUTTER50PERCENT 63. Restart.
 
 ## Operating:
 Following commands are supported:
