@@ -2,9 +2,9 @@ This driver supports up to 4 shutters on the ESP8266 with and without input swit
 
 The assumption is that the first Relay OPENS the shutter and the second relay CLOSES the shutter. Anyhow you can define which relay is the first one, as long it is relay 1,3,5,7,... (only odd numbers will work)
 
-Enable shutter support with SETOPTION80=1. There are three different hardware shutters / hardware shutter wireing supported:
-1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), SETOPTION14=1, SETOPTION81=1, No PULSETIME
-2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) SETOPTION14=1, SETOPTION81=1, PULSETIME1=2, PULSETIME2=2
+Enable shutter support with SETOPTION80 1. There are three different hardware shutters / hardware shutter wireing supported:
+1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), SETOPTION14 1, SETOPTION81 1, No PULSETIME
+2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) SETOPTION14 1, SETOPTION81 1, PULSETIME1 2, PULSETIME2 2
 3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
 
 Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
@@ -32,7 +32,7 @@ SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTT
 If your shutter does not close completely or run too long on close you can define the CALIBRATION point of a closed shutter with SHUTTERSETCLOSE.
 
 ## Support for momentary switch motors:
-There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME=1 definitely does not work and PULSETIME=2 does work reliably. 
+There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME 1 definitely does not work and PULSETIME 2 does work reliably. 
 
 ## Support non-linear movements:
 Some shutters need some time from totally closed until they begin in moving with the bottom-most part and opening the window. This often results that 50% open is only 30% or less. You can correct this by the calibration command shutter50percent to the value of 50% real opening. e.g. 63. setting the value to 0 or 50 resets the calibration. From 5% opening to 100% opening now the value should correlate to the physical opening. SHUTTERPOSITION 1-5 is doing the "rest".
@@ -48,7 +48,7 @@ Process:
 * you can change the SHUTTERPOSITION at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
 * actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will lose the current position
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
-* You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1=4 and SWITCHMODE2=4 (inverse follow) to get a proper behavior.
+* You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1 4 and SWITCHMODE2 4 (inverse follow) to get a proper behavior.
 
 ## Special configuration for SONOFF DUAL required
 In sonoff_template.h, in section Sonoff Dual R2, replace the line
@@ -90,7 +90,7 @@ cover:
 ```
 
 ## Adding more than ONE shutter
-All commands support an INDEX after the command like SHUTTERPOSITION3 = 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 = 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2=0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
+All commands support an INDEX after the command like SHUTTERPOSITION3 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2 0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
 
 ![ShutterWeb4](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_4.png)
 
