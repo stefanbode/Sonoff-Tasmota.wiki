@@ -89,6 +89,34 @@ cover:
            payload: '{{position}}'
 ```
 
+Here another example of onother user integrated into home-assistant in a different way:
+
+```
+platform: mqtt
+name: "Test"
+availability_topic: "hm/tele/sonoff_cover/LWT"
+state_topic: "hm/stat/sonoff_cover/RESULT"
+command_topic: "hm/cmnd/sonoff_cover/backlog"
+value_template: '{{value_json.shutterposition1}}'
+qos: 1
+retain: true
+payload_open: "SHUTTEROPEN"
+payload_close: "SHUTTERCLOSE"
+payload_stop: "SHUTTERSTOP"
+state_open: "ON"
+state_closed: "OFF"
+payload_available: "Online"
+payload_not_available: "Offline"
+optimistic: true
+tilt_command_topic: 'hm/cmnd/sonoff_cover/shutterposition'
+tilt_status_topic: 'hm/cmnd/sonoff_cover/shutterposition'
+set_position_topic: 'hm/cmnd/sonoff_cover/shutterposition'
+tilt_min: 0
+tilt_max: 100
+tilt_closed_value: 0
+tilt_opened_value: 100
+```
+
 ## Adding more than ONE shutter
 All commands support an INDEX after the command like SHUTTERPOSITION3 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2 0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
 
