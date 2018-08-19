@@ -32,7 +32,7 @@ SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTT
 If your shutter does not close completely or run too long on close you can define the CALIBRATION point of a closed shutter with SHUTTERSETCLOSE.
 
 ## Support for momentary switch motors:
-There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME 1 definitely does not work and PULSETIME 2 does work reliably. 
+There are shutters that have two relays but only need a pulse to start or stop. Depending on the current situation a pulse will stop the shutter or send it into a specific direction. To use these kinds of shutters you have to define two PULETIMERS on both relays. PULSETIME 1 definitely does not work and PULSETIME 2 seem to work. If your shutter move to fast an do not react on a stop command increase pulsetime to 3 or 4. 
 
 ## Support non-linear movements:
 Some shutters need some time from totally closed until they begin in moving with the bottom-most part and opening the window. This often results that 50% open is only 30% or less. You can correct this by the calibration command shutter50percent to the value of 50% real opening. e.g. 63. setting the value to 0 or 50 resets the calibration. From 5% opening to 100% opening now the value should correlate to the physical opening. SHUTTERPOSITION 1-5 is doing the "rest".
