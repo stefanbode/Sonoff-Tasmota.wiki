@@ -116,6 +116,33 @@ tilt_max: 100
 tilt_closed_value: 0
 tilt_opened_value: 100
 ```
+Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option.
+
+```
+- platform: mqtt
+    name: "Balcony Blinds"
+    availability_topic: "tele/sonoff/LWT"
+    payload_available: "Online"
+    payload_not_available: "Offline"
+    position_topic: stat/sonoff/SHUTTER1
+    position_open: 100
+    position_closed: 0
+    set_position_topic: "cmnd/sonoff/shutterposition"
+    value_template: "{{ value | int }}"
+    command_topic: "cmnd/sonoff/backlog"
+    payload_open: "SHUTTEROPEN"
+    payload_close: "SHUTTERCLOSE"
+    payload_stop: "SHUTTERSTOP"
+    retain: false
+    optimistic: false
+    qos: 1
+``` 
+To make Home-Assistant to keep persistence of hutter position through reboots execute following command in tasmota console:
+
+```
+PowerRetain 1
+```
+
 
 ## Adding more than ONE shutter
 All commands support an INDEX after the command like SHUTTERPOSITION3 45 to open shutter 3 to 45%. By default, ONLY shutter 1 is enabled. To enable the second shutter you must send the command SHUTTERRELAY2 3 or whatever your relays is for that shutter. As long as it is not 0, it will now show up and let you define all the other values, too. Shutters must be enabled ONE after another (1,2,3,4). You cannot disable the shutter in the middle. e.g. SHUTTERRELAY2 0. In this case the software prevents the mess and go back to just ONE shutter, even if SHUTTERRELAY3 and 4 is defined.
