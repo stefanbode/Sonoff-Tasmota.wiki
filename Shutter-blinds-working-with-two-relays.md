@@ -84,7 +84,7 @@ cover:
            topic: 'cmnd/tapparellaStudio/shutterstop'
        set_cover_position:
          service: mqtt.publish
-         data_template::
+         data_template:
            topic: 'cmnd/tapparellaStudio/shutterposition'
            payload: '{{position}}'
 ```
