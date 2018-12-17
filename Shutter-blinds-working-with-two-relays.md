@@ -128,7 +128,6 @@ Starting from Home-assistant ver. 0.82.0 configuration requirements has been cha
     position_open: 100
     position_closed: 0
     set_position_topic: "cmnd/sonoff/shutterposition"
-    value_template: "{{ value | int }}"
     command_topic: "cmnd/sonoff/backlog"
     payload_open: "SHUTTEROPEN"
     payload_close: "SHUTTERCLOSE"
