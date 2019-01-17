@@ -60,9 +60,7 @@ In sonoff_template.h, in section Sonoff Dual R2, replace the line
 then in configure module section you're able to select button 1 for GPIO0 (before was not available), and button 2 for GPIO9.
 
 ## Home Assistant support
-It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration.
-
-
+It looks like the following configuration makes the shutter completely work in homeassistant. Please take this as an example. You need to change topics and templates to your configuration. Note that this example are outdated from HA 0.82 version:
 ```
 cover:
  - platform: template
@@ -116,19 +114,20 @@ tilt_max: 100
 tilt_closed_value: 0
 tilt_opened_value: 100
 ```
-Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option.
+Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option. Please, replace "sonoff" with your configured topic:
 
 ```
-- platform: mqtt
+cover:
+  - platform: mqtt
     name: "Balcony Blinds"
-    availability_topic: "tele/sonoff/LWT"
+    availability_topic: "sonoff/tele/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
-    position_topic: stat/sonoff/SHUTTER1
+    position_topic: sonoff/stat/SHUTTER1
     position_open: 100
     position_closed: 0
-    set_position_topic: "cmnd/sonoff/shutterposition"
-    command_topic: "cmnd/sonoff/backlog"
+    set_position_topic: "sonoff/cmnd/shutterposition"
+    command_topic: "sonoff/cmnd/backlog"
     payload_open: "SHUTTEROPEN"
     payload_close: "SHUTTERCLOSE"
     payload_stop: "SHUTTERSTOP"
