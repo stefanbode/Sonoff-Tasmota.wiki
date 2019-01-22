@@ -114,20 +114,20 @@ tilt_max: 100
 tilt_closed_value: 0
 tilt_opened_value: 100
 ```
-Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option. Please, replace "sonoff" with your configured topic:
+Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option. It supposes you have configured the value `%prefix%/%topic%/` in the Full Topic MQTT parameter.  Please, replace "sonoff" with your configured topic:
 
 ```
 cover:
   - platform: mqtt
     name: "Balcony Blinds"
-    availability_topic: "sonoff/tele/LWT"
+    availability_topic: "tele/sonoff/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
-    position_topic: sonoff/stat/SHUTTER1
+    position_topic: stat/sonoff/SHUTTER1
     position_open: 100
     position_closed: 0
-    set_position_topic: "sonoff/cmnd/shutterposition"
-    command_topic: "sonoff/cmnd/backlog"
+    set_position_topic: "cmnd/sonoff/shutterposition"
+    command_topic: "cmnd/sonoff/backlog"
     payload_open: "SHUTTEROPEN"
     payload_close: "SHUTTERCLOSE"
     payload_stop: "SHUTTERSTOP"
