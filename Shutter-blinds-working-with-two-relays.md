@@ -114,28 +114,30 @@ tilt_max: 100
 tilt_closed_value: 0
 tilt_opened_value: 100
 ```
-Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option. It supposes you have configured the value `%prefix%/%topic%/` in the Full Topic MQTT parameter.  Please, replace "sonoff" with your configured topic:
+Starting from Home-assistant ver. 0.82.0 configuration requirements has been changed. Below you can find example of new configuration for roller shutter with position option. It supposes you have configured the value `%prefix%/%topic%/` in the Full Topic MQTT parameter.  Please, replace "sonoff" with your configured (full) topic:
 
 ```
 cover:
   - platform: mqtt
     name: "Balcony Blinds"
-    availability_topic: "tele/sonoff/LWT"
+    availability_topic: "sonoff/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
-    position_topic: stat/sonoff/SHUTTER1
+    position_topic: sonoff/SHUTTER1
     position_open: 100
     position_closed: 0
-    set_position_topic: "cmnd/sonoff/shutterposition"
-    command_topic: "cmnd/sonoff/backlog"
+    set_position_topic: "sonoff/cmnd/shutterposition"
+    command_topic: "sonoff/cmnd/backlog"
     payload_open: "SHUTTEROPEN"
     payload_close: "SHUTTERCLOSE"
     payload_stop: "SHUTTERSTOP"
     retain: false
     optimistic: false
     qos: 1
-``` 
-To make Home-Assistant to keep persistence of hutter position through reboots execute following command in tasmota console:
+```
+You can check [Issues post 130](https://github.com/stefanbode/Sonoff-Tasmota/issues/130) about this configuration.
+
+To make Home-Assistant keep persistence of shutter position through reboots, execute following command in Tasmota console:
 
 ```
 PowerRetain 1
