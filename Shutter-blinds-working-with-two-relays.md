@@ -120,14 +120,14 @@ Starting from Home-assistant ver. 0.82.0 configuration requirements has been cha
 cover:
   - platform: mqtt
     name: "Balcony Blinds"
-    availability_topic: "sonoff/LWT"
+    availability_topic: "tele/sonoff/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
-    position_topic: sonoff/SHUTTER1
+    position_topic: stat/sonoff/SHUTTER1
     position_open: 100
     position_closed: 0
-    set_position_topic: "sonoff/cmnd/shutterposition"
-    command_topic: "sonoff/cmnd/backlog"
+    set_position_topic: "cmnd/sonoff/shutterposition"
+    command_topic: "cmnd/sonoff/backlog"
     payload_open: "SHUTTEROPEN"
     payload_close: "SHUTTERCLOSE"
     payload_stop: "SHUTTERSTOP"
