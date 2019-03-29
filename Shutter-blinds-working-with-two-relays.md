@@ -3,8 +3,8 @@ This driver supports up to 4 shutters on the ESP8266 with and without input swit
 The assumption is that the first Relay OPENS the shutter and the second relay CLOSES the shutter. Anyhow you can define which relay is the first one, as long it is relay 1,3,5,7,... (only odd numbers will work)
 
 Enable shutter support with SETOPTION80 1. There are three different hardware shutters / hardware shutter wireing supported:
-1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), SETOPTION14 1, SETOPTION81 1, No PULSETIME
-2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) SETOPTION14 1, SETOPTION81 1, PULSETIME1 2, PULSETIME2 2
+1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), INTERLOCK 1, SETOPTION81 1, No PULSETIME and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
+2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) INTERLOCK 1, SETOPTION81 1, PULSETIME1 2, PULSETIME2 2 and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
 3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
 
 Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
