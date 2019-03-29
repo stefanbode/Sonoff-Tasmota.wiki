@@ -8,11 +8,10 @@ This mod includes the following changes:
 * Support CHIRP moisture sensor.
 * Report total UPTIME (seconds) between two deepsleep cycle. This allows to see uptime, even if connect was not successfull or there was a reboot. Using RTC memory to ensure correct uptime
 * Added support of "counterdevider[1..MAX_COUNTERS]" (serial and MQTT command), to count only the 1 count every counterdeviderX impulses (max 65.000 impulses = 1 count, default 1s).
-* Added Support for Shutter use-Case. In this case, two relays are paired into one switch. Based on the value on the first relay the second relay will set automatically. Use Setoption14, Setoption81 and setoption80 to set it. See [Wiki](https://github.com/stefanbode/Sonoff-Tasmota/wiki/Shutter-blinds-working-with-two-relays)
+* Added Support for Shutter use-Case. In this case, two relays are paired into one switch. Based on the value on the first relay the second relay will set automatically. Use INTERLOCK 1, Setoption81 and setoption80 to set it. See [Wiki](https://github.com/stefanbode/Sonoff-Tasmota/wiki/Shutter-blinds-working-with-two-relays)
 * Added support for Switches to control the shutter
 * Added support for momentary motors that only need a pulse to start/stop (pulsetime=5 on both relays)
 * Added support for non-linear opening. This takes care that on shutters, in the beginning, the holes are first opening before the lower part of the shutter begin to move.
 * Added support for up to 4 shutters with 8 relays and switches for ONE ESP8266
 * Added support to wire shutters in a short-circuit save the configuration. If you do not believe the software INTERLOCK functionality. Wall buttons/switches work differently in this configuration. Not straightforward, but great if you just want to controll it with web and/or MQTT commands.
 * Changed the timeduration calculation to real time. This ensure that network or other services do not anymore impact the runtime of the motor. Before the shutter was operating longer than defined depending on several factors. Typically 1-5 seconds.
-* Added general support for interlock mode. Any number of relays can be joined to an interlock group. Use BUCKETSIZE to define the size of the group. All relays will be added to groups. To exclude relays the INTERLOCKMASK can be used to create special use cases an benefits from side effects. For example 8 relays and BUCKETSIZE 3 will create 3 groups. The last one will only have two relays. 
