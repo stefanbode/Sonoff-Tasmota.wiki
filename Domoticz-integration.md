@@ -48,5 +48,19 @@ shutters:
   - vr_salon: 1213
 ```
 
+5. Edit docker-compose.yml to change shutter.yml bold path
+TIP: you can use "pwd" command to know where you are.
+```
+volumes:
+  - '**/path/to/shutter.yml**:/usr/src/app/shutter.yml'
+```
+
+6. Start your container 
+```
+docker-compose up --build -d
+```
+
+It should be work.
+
 # Install without docker
 To be completed
