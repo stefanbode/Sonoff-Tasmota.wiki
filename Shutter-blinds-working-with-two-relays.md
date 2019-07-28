@@ -7,6 +7,8 @@ Enable shutter support with SETOPTION80 1. There are three different hardware sh
 2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP Pulse) INTERLOCK 1, SETOPTION81 1, PULSETIME1 2, PULSETIME2 2 and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
 3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
 
+**After setting the options for shutter mode, you have to reboot the device.** Otherwise, the slider won't show up, and SHUTTER*DURATION commands will report "Shutter unknown".
+
 Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
 
 You will see a new slider in the WebGUI to control the first shutter. Normally the shutterposition 0 is fully closed and shutterposition 100 is fully open. If you like it vice versa you can invert the shutter with the command shutter_invert 1. This is for example required if you use it with KNX.
