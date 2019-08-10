@@ -11,7 +11,7 @@ Enable shutter support with SETOPTION80 1. There are three different hardware sh
 
 Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
 
-You will see a new slider in the WebGUI to control the first shutter. Normally the shutterposition 0 is fully closed and shutterposition 100 is fully open. If you like it vice versa you can invert the shutter with the command shutter_invert 1. This is for example required if you use it with KNX.
+You will see a new slider in the WebGUI to control the first shutter. Normally the shutterposition 0 is fully closed and shutterposition 100 is fully open. If you like it vice versa you can invert the shutter with the command SHUTTERINVERT 1. This is for example required if you use it with KNX.
 
 ![ShutterWeb1](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_1.png)
 
