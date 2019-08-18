@@ -5,7 +5,7 @@ The assumption is that the first Relay OPENS the shutter and the second relay CL
 Make sure you configure your device to have at least 2 outputs, say a Sonoff Dual R2, else the below won't work.
 
 Enable shutter support with SETOPTION80 1. There are three different hardware shutters / hardware shutter wireing supported:
-1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), INTERLOCK 1, SETOPTION81 1, No PULSETIME and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
+1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), INTERLOCK 1,2 , SETOPTION81 1, No PULSETIME and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
 2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP PULSE) INTERLOCK 1, SETOPTION81 1, PULSETIME1 2, PULSETIME2 2 and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
 3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
 
