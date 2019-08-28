@@ -10,7 +10,7 @@ If you want temporary to disable the deepsleep mode you can use any PIN and conn
 
 ![](https://user-images.githubusercontent.com/16225290/38554951-c2c8689e-3cc4-11e8-970a-421147141bdb.png)
  
-If you want to execute some command or a special script BEFORE the device go into deepsleep you can use FUNC_SAVE_BEFORE_RESTART as a predefined hook to implement your own procedure. For sure there is a code change required. If you want to use rules this is not possible.
+If you want to execute some command or a special script BEFORE the device go into deepsleep you can use FUNC_SAVE_BEFORE_RESTART as a predefined hook to implement your own procedure. For sure there is a code change required. If you want to use rules you can use the event System#Save. This will be executed just before deepsleep
 
 I found some side-effects on the WEMOS D1 that I want to share. I use one GPIO to trigger a BC337 transistor to switch OFF all of my connected devices during deepsleep. I found out that not all PIN behave the same during deepsleep. Some PINs go HIGH, some LOW, some FOLLOW the relay but work only on FET transistors. As soon as current flow they go LOW. Here is the list of found behavior (D0 excluded because of wake-up pin):
 
