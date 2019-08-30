@@ -30,6 +30,21 @@ You will see a new slider in the WebGUI to control the first shutter. Normally t
 Following commands are supported:
 SHUTTEROPEN, SHUTTERCLOSE, SHUTTERSTOP, SHUTTERPOSITION(0-100). 0 = CLOSE, 100 = OPEN (if Inverted: 100 = CLOSE, 0 = OPEN)
 
+## Rule Support:
+Shutters also work in rules. There are two more events triggered you can use: SHUTTER#Moving and SHUTTER#Moved. The first one is triggered every second if the shutter is moving. The second one is triggered ONCE after the shutter stopped. If you have more than one shutter you CANNOT directly get an idea which shutter is moving.
+Additionally, you can use the shutter direction or shutterposition to trigger an event.
+The rule will look like
+
+`Rule1 ON SHUTTER-1#position DO Publish hm/status/sonoff/level {"%value%"} ENDON`
+
+You can also open/close or set a specific position on the shutter in rules
+
+This Rule drive the second shutter to the same position after the first shutter reaches it.
+
+`Rule2 ON SHUTTER-1#position DO SHUTTERPOSITION2 %value%" ENDON`
+
+
+
 ## Calibrating
 Comands available: SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTTERSETCLOSE, SHUTTERINVERT.
 
