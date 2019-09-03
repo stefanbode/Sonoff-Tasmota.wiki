@@ -12,6 +12,12 @@ If you want **temporary to disable the deepsleep** mode you can use any PIN and 
  
 If you want to execute some command or a special script BEFORE the device go into deepsleep you can use FUNC_SAVE_BEFORE_RESTART as a predefined hook to implement your own procedure. For sure there is a code change required. If you want to use rules you can use the event System#Save. This will be executed just before deepsleep
 
+### General Timing of deepsleep algorithm
+Let's assume you have set deepsleep to 3600 and teleperiod 300. First start of the device will be 8:00am.
+The device will start and connect Wifi. Next a correct time must be get from one of the ntpserver and a successfull connect to MQTT must be established. Now the device has all prerequisites for going into deepsleep.
+The Trigger of a deepsleep is the TELEPERIOD event. In this case the teleperiod will occur after 300seconds (5minutes). Data will be measured and send through MQTT. Now deepsleep can happen. It changes the LWT topic on MQTT to Offline and calculates the new sleeping time to wake-up at 9:00am (3600sec after the last wakeup). At 9:00am all things happen again.
+If you want to minimize the uptime you can decrease TELEPERIOD down to 5 seconds. Time will count AFTER MQTT connected. Also in this case the device will wake up at 9:00am even if the uptime was much smaller. If the device missed a wake-up it will try a start at the next event. In this case 10:00am.
+
 I found some side-effects on the WEMOS D1 that I want to share. I use one GPIO to trigger a BC337 transistor to switch OFF all of my connected devices during deepsleep. I found out that not all PIN behave the same during deepsleep. Some PINs go HIGH, some LOW, some FOLLOW the relay but work only on FET transistors. As soon as current flow they go LOW. Here is the list of found behavior (D0 excluded because of wake-up pin):
 
 * D1: KEEP STATE, go LOW if resistance to ground < infinite
