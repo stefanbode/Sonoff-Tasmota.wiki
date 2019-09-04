@@ -32,7 +32,7 @@ I found some side-effects on the WEMOS D1 that I want to share. I use one GPIO t
 ## Explanation of loglevel 5 Output:
 `13:08:43 MQT: hm/status/sonoff/INFO3 = {"RestartReason":"Deep-Sleep Wake"}`
 
-This message reset TELEPERIOD=0. In this case TELEPERIOD=5.
+MQTT connect set the system to READY. In this case is TELEPERIOD=5, therefore in 5sec from now reporting will start.
 
 `13:08:44 APP: Boot Count 84`
 
