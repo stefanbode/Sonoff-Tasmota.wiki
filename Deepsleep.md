@@ -134,23 +134,42 @@ operating. Please see Shutter wiki for more details.
 
 
 `13:08:43 MQT: hm/status/sonoff/INFO3 = {"RestartReason":"Deep-Sleep Wake"}`
+
 This message reset TELEPERIOD=0. In this case TELEPERIOD=5.
+
 `13:08:44 APP: Boot Count 84`
+
 `13:08:44 CFG: Saved to flash at F4, Count 96, Bytes 3824`
+
 TELEPERIOD==5 is reached, MQTT=UP and DATETIME is ok. Go for reporting
+
 `13:08:48 MQT: tele/sonoff/STATE = {"Time":"2019-09-04T13:08:48","Epoch":1567595328,"Uptime":"0T00:00:14","UptimeSec":14,"Heap":24,"SleepMode":"Dynamic`
 `","Sleep":50,"LoadAvg":20,"MqttCount":1,"Wifi":{"AP":1,"SSId":"MyWLAN","BSSId":"AA:FF:AA:AA:AA:AA","Channel":11,"RSSI":100,"LinkCount":1,"Downtime"`
 `:"0T00:00:08","DeepSleep":300,"Heap":25160}}`
+
 `13:08:48 MQT: tele/sonoff/SENSOR = {"Time":"2019-09-04T13:08:48","Epoch":1567595328,"ANALOG":{"A0":8}}`
+
+
 All send. Now start shutdown procedure. First send MQTT offline
+
 `13:08:48 MQT: state/sonoff/LWT = Offline`
+
 Deepsleep is 300 sec. Therefore +-30 sec are allowed as deviation between proposed time between wakeup and real time between wakeup. Reporting in 0.1sec. In this case wakeup as 1 sec late.
+
 `13:08:48 Timeslip 0.1 sec:? -300 < -10 < 300`
+
 If the error is in range this is tagged as a normal wakeup where a drift can we recalulated
+
 `13:08:48 Normal deepsleep? 1`
+
 Recalculate a new drift that is a multiplyer for the next wakeup in 1/10000. In this case the multiplyer is 1.0257
+
 `13:08:48 % RTC new drift 10257`
+
 Just for information: New target wakeup time
+
 `13:08:48 Next wakeup 2019-09-04T13:13:33`
+
 Based on runtime and the error in the last loop a new sleeping time will be calculated. This will be multiplied with the deepsleep_slip and ideally the device will wake up at the time above.
-13:08:48 Sleeptime 285 sec, deepsleep_slip 10257
+
+`13:08:48 Sleeptime 285 sec, deepsleep_slip 10257`
