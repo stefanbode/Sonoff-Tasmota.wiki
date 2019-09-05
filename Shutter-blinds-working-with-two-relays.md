@@ -173,3 +173,67 @@ Normal wire configuration with a PCF as digital IO (example):
 
 Short Circuit safe wire configuration  with a PCF as digital IO (example):
 ![ShortCicuitSafe](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/Short_Cicuit%20Safe_Steckplatine.png)
+
+Here a typical logfile (loglevel4) how it should look like when starting from shutteropen. First command ist "shutterclose" after closeing open it to 50% with "shutterposition 50"
+
+`00:00:00 Shutter accuracy digits: 1`
+`00:00:00 Shutter 0 (Relay:1): Init. Pos: 20000 [100 %], Open Vel.: 100 Close Vel.: 100 , Max Way: 20000, Opentime 10.0 [s], Closetime 10.0 [s], CoedffCalc`
+`: c0: 0, c1 200, c2: 200, c3: 0, c4: 0, binmask 3, is inverted 1, shuttermode 0`
+`....`
+`....`
+`16:40:08 SRC: Serial`
+`16:40:08 CMD: Group 0, Index 1, Command "SHUTTERCLOSE", Data ""`
+`16:40:08 shutterposition in: payload 0, index 1, source 7`
+`16:40:08 lastsource 7:, realpos 20000, target 0, payload 0`
+`16:40:08 Start shutter in direction -1`
+`16:40:08 SRC: Shutter`
+`16:40:08 Switched relay: 2 by Shutter`
+`16:40:08 MQT: hm/status/sonoff/RESULT = {"POWER2":"ON"}`
+`16:40:08 MQT: hm/status/sonoff/POWER2 = ON (retained)`
+`16:40:08 MQT: hm/status/sonoff/RESULT = {"shutterclose1":100}`
+`16:40:09 Shutter 0: Real Pos: 18500, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 0.8  [s]`
+`16:40:09 CFG: Saved to flash at 3F6, Count 1438, Bytes 3824`
+`16:40:10 Shutter 0: Real Pos: 16600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 1.7  [s]`
+`16:40:11 Shutter 0: Real Pos: 14600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 2.7  [s]`
+`16:40:12 Shutter 0: Real Pos: 12600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 3.8  [s]`
+`16:40:13 Shutter 0: Real Pos: 10600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 4.7  [s]`
+`16:40:14 Shutter 0: Real Pos: 8600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 5.7  [s]`
+`16:40:15 Shutter 0: Real Pos: 6600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 6.7  [s]`
+`16:40:16 Shutter 0: Real Pos: 4600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 7.7  [s]`
+`16:40:17 Shutter 0: Real Pos: 2600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 8.7  [s]`
+`16:40:18 Shutter 0: Real Pos: 600, Target 0, source: Shutter, start-pos: 100 %, direction: -1, rtcshutter: 9.7  [s]`
+`16:40:18 Shutter 0: Real Pos. 0, Stoppos: 0, relay: 1, direction -1, pulsetimer: 0, rtcshutter: 10.1 [s], operationtime 0`
+`16:40:18 MQT: hm/status/sonoff/SHUTTER1 = 100 (retained)`
+`16:40:18 SRC: Shutter`
+`16:40:18 Switched relay: 2 by Shutter`
+`16:40:18 MQT: hm/status/sonoff/RESULT = {"POWER2":"OFF"}`
+`16:40:18 MQT: hm/status/sonoff/POWER2 = OFF (retained)`
+`16:40:18 MQT: hm/status/sonoff/RESULT = {"SHUTTER-1":{"position":100, "direction":0}}`
+`16:40:19 CFG: Saved to flash at 3F5, Count 1439, Bytes 3824`
+`16:40:23 WIF: Checking connection...`
+`16:40:23 WIF: Connected`
+`16:40:27 CMD: shutterposition 50`
+`16:40:27 SRC: Serial`
+`16:40:27 CMD: Group 0, Index 1, Command "SHUTTERPOSITION", Data "50"`
+`16:40:27 shutterposition in: payload 50, index 1, source 23`
+`16:40:27 lastsource 23:, realpos 0, target 10000, payload 50`
+`16:40:27 Start shutter in direction 1`
+`16:40:27 SRC: Shutter`
+`16:40:27 Switched relay: 1 by Shutter`
+`16:40:27 MQT: hm/status/sonoff/RESULT = {"POWER1":"ON"}`
+`16:40:27 MQT: hm/status/sonoff/POWER1 = ON (retained)`
+`16:40:27 MQT: hm/status/sonoff/RESULT = {"shutterposition1":50}`
+`16:40:27 Shutter 0: Real Pos: 200, Target 10000, source: Shutter, start-pos: 0 %, direction: 1, rtcshutter: 0.1  [s]`
+`16:40:27 CFG: Saved to flash at 3F4, Count 1440, Bytes 3824`
+`16:40:28 Shutter 0: Real Pos: 2200, Target 10000, source: Shutter, start-pos: 0 %, direction: 1, rtcshutter: 1.1  [s]`
+`16:40:29 Shutter 0: Real Pos: 4200, Target 10000, source: Shutter, start-pos: 0 %, direction: 1, rtcshutter: 2.1  [s]`
+`16:40:30 Shutter 0: Real Pos: 6200, Target 10000, source: Shutter, start-pos: 0 %, direction: 1, rtcshutter: 3.1  [s]`
+`16:40:31 Shutter 0: Real Pos: 8200, Target 10000, source: Shutter, start-pos: 0 %, direction: 1, rtcshutter: 4.1  [s]`
+`16:40:32 Shutter 0: Real Pos. 10000, Stoppos: 50, relay: 0, direction 1, pulsetimer: 0, rtcshutter: 5.0 [s], operationtime 2`
+`16:40:32 MQT: hm/status/sonoff/SHUTTER1 = 50 (retained)`
+
+`16:40:32 SRC: Shutter`
+`16:40:32 Switched relay: 1 by Shutter`
+`16:40:32 MQT: hm/status/sonoff/RESULT = {"POWER1":"OFF"}`
+`16:40:32 MQT: hm/status/sonoff/POWER1 = OFF (retained)`
+`16:40:32 MQT: hm/status/sonoff/RESULT = {"SHUTTER-1":{"position":50, "direction":0}}`
