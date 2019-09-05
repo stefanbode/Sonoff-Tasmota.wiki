@@ -70,3 +70,7 @@ Just for information: New target wakeup time
 Based on runtime and the error in the last loop a new sleeping time will be calculated. This will be multiplied with the deepsleep_slip and ideally, the device will wake up at the time above.
 
 `13:08:48 Sleeptime 285 sec, deepsleep_slip 10257`
+
+The effectiveness of the compensation can be seen here. Instead of typically 160-200sec you get it most time better than 10sec. In a 1h deepsleep cycle
+
+![TempComp](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/deepsleep_comp.png)
