@@ -2,6 +2,8 @@ DeepSleep support up to 136 Years (deepsleep=xxx [sec]). Support also 1day or mo
 
 The general ESP8266 has a limitation of ~71minutes maximum deepsleep. To overcome the limitation there is a small wakeup required, decrease remaining time and go to sleep again. The remaining time is stored in RTC memory. As long as the battery is connected this should work fine. It makes no sense to store in Flash, because of frequency and the start time to ready the flash takes much longer than RTC roundtrip.
 
+The value of deepsleep defines the time where it wakes up. This cannot be changed! For example, if you define a deepsleep the device will wake-up exact at the full hour. e.g. 8:00am, 9:00am. If you define deepsleep 3600*24 it will wake-up exact at 0:00am UTC time. Not your local time. If deepsleep is 600 it will wake-up every 10 minutes. e.g. 8:00, 8:10, 8:20 and so on.
+
 It also makes it easier to "reset". Just disconnect for a second from power and RTC is wiped on next reboot. Alternative you can define a deepsleep switch for temporarily disable deepsleep. See below.
 
 Please be aware that minimum deepsleep time is 15 Seconds and that for a wakeup as always you have to connect the RST pin with the D0/GPIO16 pin because the wake-up signal is sent through D0/GPIO16 to RST
