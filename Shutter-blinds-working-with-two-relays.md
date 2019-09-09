@@ -17,6 +17,9 @@ You will see a new slider in the WebGUI to control the first shutter. Normally t
 
 ![ShutterWeb1](https://github.com/stefanbode/stefanbode.github.io/blob/master/images/shutter_1.png)
 
+There is a new video show how to calibrate the shutter:
+https://www.youtube.com/watch?v=Z-grrvnu2bU
+
 ## Preparation:
 * Measure the time to fully open your blinds (default 10s, max 255s): command: SHUTTEROPENDURATION 45 (e.g. for 45 seconds)
 * Measure the time to fully close the blinds (default 10s, max 255s): command: SHUTTERCLOSEDURATION 30 (e.g. for 30 seconds)
