@@ -70,7 +70,7 @@ Process:
 * you can change the SHUTTERPOSITION at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
 * actual position will be saved AFTER movement is ready and save for reboot. Restart during movement will lose the current position
 * switching off/on the relay directly works. In momentary mode, the switches stop or start the motor. The firmware takes care of the direction and proper update of the position
-* You can define SWITCH1 and SWITCH2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1 4 and SWITCHMODE2 4 (inverse follow) to get a proper behavior.
+* You can define SWITCH1 and SWITCH2 or BUTTON1 and BUTTON2 to manually control the shutter. Please be aware that it might require to set SWITCHMODE1 4 and SWITCHMODE2 4 (inverse follow) to get a proper behavior.
 
 ## Special configuration for SONOFF DUAL required
 In sonoff_template.h, in section Sonoff Dual R2, replace the line
