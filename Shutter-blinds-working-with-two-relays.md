@@ -5,11 +5,17 @@ The assumption is that the first Relay OPENS the shutter and the second relay CL
 Make sure you configure your device to have at least 2 outputs, say a Sonoff Dual R2, else the below won't work.
 
 Enable shutter support with SETOPTION80 1. There are three different hardware shutters / hardware shutter wireing supported:
-1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), INTERLOCK ON, No PULSETIME and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
-2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP PULSE) INTERLOCK ON, PULSETIME1 2, PULSETIME2 2 and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked.
-3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME
+1. Normal Operation (relay1 OFF/DOWN, relay2 OFF/UP), INTERLOCK ON, No PULSETIME and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked. (shuttermode=0)
+2. Pulsemotors (relay1 OFF/DOWN PULSE), relay2 OFF/UP PULSE) INTERLOCK ON, PULSETIME1 2, PULSETIME2 2 and set relay pairs that are in the INTERLOCK e.g. INTERLOCK 1,2 to have Relay1 and Relay2 locked. (shuttermode=2)
+3. Short Circuit Safe (relay1 OFF/ON, relay2 UP/DOWN) no additional options, no PULSETIME (shuttermode=1)
 
-**After setting the options for shutter mode, you have to reboot the device.** Otherwise, the slider won't show up, and SHUTTER*DURATION commands will report "Shutter unknown".
+**After setting the options for shutter mode, you have to reboot the device.** Otherwise, the slider won't show up, and SHUTTER*DURATION commands will report "Shutter unknown". Send "shutterrelay1 1" or whatever your relay is and check what shuttermode is displayed:
+
+```
+00:00:00 Shutter accuracy digits: 1
+00:00:00 Shutter 0 (Relay:1): Init. Pos: 20000 [100 %], Open Vel.: 100 Close Vel.: 100 , Max Way: 20000, Opentime 10.0 [s], Closetime 10.0 [s], CoedffCalc
+: c0: 0, c1 200, c2: 200, c3: 0, c4: 0, binmask 3, is inverted 1, shuttermode 0
+```
 
 Please see the images at the end of this page for the Normal and Pulsemotors and for the Short Circuit-Safe configuration. Even if you do not have two motors, you will have 3 wires to connect.
 
