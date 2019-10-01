@@ -55,7 +55,7 @@ This Rule drive the second shutter to the same position after the first shutter 
 
 
 ## Calibrating
-Comands available: SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTTERSETCLOSE, SHUTTERINVERT.
+Comands available: SHUTTEROPENDURATION, SHUTTERCLOSEDURATION, SHUTTERRELAY, SHUTTER50PERCENT, SHUTTERSETCLOSE, SHUTTERINVERT, SHUTTERCALIBRATION.
 
 Set the SHUTTEROPENDURATION to the time the shutter needs to open completely. You can also use a fraction of seconds if you enter the number with a decimal point, e.g. 45.7 . Set the SHUTTERCLOSEDURATION at least to the time the shutter needs to close completely. If your shutter does not close completely or run too long on close you can define the CALIBRATION point of a closed shutter with SHUTTERSETCLOSE. Move the shutter to the close point and execute SHUTTERSETCLOSE command: the SHUTTERPOSITION will be reset to 0 (SHUTTERCLOSE).
 
@@ -71,6 +71,23 @@ Process:
 * SHUTTERCLOSE
 * SHUTTER50PERCENT 63
 * RESTART 1
+
+## More support for non-linear movements:
+If you really rely on the %-opening beeing the same like you do in the interface with SHUTTERPOSITION there is a granular calibration matrix available. Ensure before that SHUTTERCLOSE and SHUTTEROPEN hit more or less exactly the end positions. Ensure all calibration is to default:
+* SHUTTER50PERCENT 50
+* SHUTTERCALIBRATION 30 50 70 90 100
+* RESTART 1
+* SHUTTERCLOSE
+Now move the shutter to the following positions (30 50 70 90 100) and measure in cm the opening. Please see the following example. 
+* SHUTTERPOSITION 30
+* SHUTTERPOSITION 50
+* SHUTTERPOSITION 70
+* SHUTTERPOSITION 90
+* SHUTTERPOSITION 100
+
+now put in your measurements as calibration:
+SHUTTERCALIBRATION 15 50 100 150 180
+
 
 ## Tested stress situation
 * you can change the SHUTTERPOSITION at any time. The shutter will stop and revert or update to the new position like you would expect. Also, open and close can be sent at any time
