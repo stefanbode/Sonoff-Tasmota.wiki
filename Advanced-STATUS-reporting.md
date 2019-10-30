@@ -1,3 +1,0 @@
-My version is optimized to work also with TLS MQTT and battery powered and deepsleep. These requirements made it very interesting to know exactly the free heap and the total uptime of the device. Therefore I count the total uptime in RTP memory and try to transfer the time to an MQTT server. If the transmission was successful it will be reset to 0. If there is a problem of connecting to the WLAN and/or there is a reboot the total time sump-up.
-
-Depending on the configuration (local NTP server, static address, type of the measurement) the reported uptime should normally between 4 and 9 seconds.
