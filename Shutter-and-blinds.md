@@ -1,3 +1,3 @@
 Now here
 
-https://github.com/arendst/Sonoff-Tasmota/wiki/Blinds-and-Roller-Shades
+https://github.com/arendst/Tasmota/wiki/Blinds-and-Shutters
