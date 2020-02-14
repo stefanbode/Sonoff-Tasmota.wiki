@@ -1,0 +1,17 @@
+- platform: mqtt
+  name: "Tapparella 2"
+  availability_topic: "tele/01-4ch/LWT"
+  payload_available: "Online"
+  payload_not_available: "Offline"
+  position_topic: stat/01-4ch/SHUTTER2
+position_open: 100
+  position_closed: 0
+  set_position_topic: "cmnd/01-4ch/shutterposition2"
+  value_template: "{{ value | int }}"
+  command_topic: "cmnd/01-4ch/backlog"
+  payload_open: "SHUTTEROPEN2"
+  payload_close: "SHUTTERCLOSE2"
+  payload_stop: "SHUTTERSTOP2"
+  retain: false
+  optimistic: false
+  qos: 1
